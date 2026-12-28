@@ -43,6 +43,7 @@ make_dir = "makes"
 
 [tool.uv]
 constraint-dependencies = [
+  "docutils>=0.23.1",
   "certifi>=2026.10.19",
   "filelock>=4.3.0",
   "gitpython>=3.2.1",
