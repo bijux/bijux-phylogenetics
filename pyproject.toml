@@ -44,7 +44,7 @@ make_dir = "makes"
 [tool.uv]
 constraint-dependencies = [
   "certifi>=2026.10.19",
-  "filelock>=4.2.1",
+  "filelock>=4.3.0",
   "gitpython>=3.2.1",
   "msgpack>=1.2.3",
   "uv>=0.13.4",
