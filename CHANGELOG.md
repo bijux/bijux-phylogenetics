@@ -4,7 +4,8 @@
 
 - Update OpenAPI, documentation, Filelock and Docutils dependencies.
 - Preserve fixture and loader signatures while qualifying the updated quality checks.
-- Adopt accepted shared standards; the Pillow advisory remains unresolved.
+- Use a Pillow-free SVG renderer for ancestral PNG figures.
+- Adopt accepted shared standards.
 
 This file records notable repository-level changes for `bijux-phylogenetics`.
 

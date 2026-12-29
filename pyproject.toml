@@ -51,7 +51,6 @@ constraint-dependencies = [
   "msgpack>=1.2.3",
   "uv>=0.13.4",
   "virtualenv>=21.14.9",
-  "pillow>=13.0",
 ]
 
 [tool.uv.sources]
