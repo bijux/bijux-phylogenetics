@@ -1,5 +1,10 @@
 # Changelog
 
+### [#242](https://github.com/bijux/bijux-phylogenetics/pull/242) — qualify phylogenetics dependencies
+
+- Update OpenAPI, documentation, Filelock and Docutils dependencies.
+- Adopt accepted shared standards; the Pillow advisory remains unresolved.
+
 This file records notable repository-level changes for `bijux-phylogenetics`.
 
 It does not replace package-level release history. Versioning and package-local
