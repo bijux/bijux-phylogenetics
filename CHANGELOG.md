@@ -1,5 +1,12 @@
 # Changelog
 
+### [#242](https://github.com/bijux/bijux-phylogenetics/pull/242) — qualify phylogenetics dependencies
+
+- Update OpenAPI, documentation, Filelock and Docutils dependencies.
+- Preserve fixture and loader signatures while qualifying the updated quality checks.
+- Use a Pillow-free SVG renderer for ancestral PNG figures.
+- Adopt accepted shared standards.
+
 This file records notable repository-level changes for `bijux-phylogenetics`.
 
 It does not replace package-level release history. Versioning and package-local

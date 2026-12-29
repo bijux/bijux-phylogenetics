@@ -3,12 +3,13 @@ dev = [
     "bijux-phylogenetics[dev,docs]",
     "phylogenetic[dev]",
     "bijux-phylogenetics-dev[dev]",
-    "mkdocs-redirects>=1.2.1,<2.0",
-    "mkdocs-material==9.8.1",
-    "pymdown-extensions>=11.0.1",
-    "PyYAML>=6.0,<7.0",
-    "prance>=23.6.21.0",
-    "openapi-spec-validator>=0.7.1",
+    "mkdocs-redirects>=1.2.3,<2.0",
+    "mkdocs-material==9.8.3",
+    "pymdown-extensions>=11.0.1,<14; python_full_version < '3.11.5'",
+    "pymdown-extensions>=14.0.1; python_full_version >= '3.11.5'",
+    "PyYAML>=6.0.5,<7.0",
+    "prance>=26.7.19.0",
+    "openapi-spec-validator>=0.9.0",
 ]
 
 [tool.commitizen]
@@ -43,13 +44,13 @@ make_dir = "makes"
 
 [tool.uv]
 constraint-dependencies = [
+  "docutils>=0.23.1",
   "certifi>=2026.10.19",
-  "filelock>=4.2.1",
+  "filelock>=4.3.0",
   "gitpython>=3.2.1",
   "msgpack>=1.2.3",
   "uv>=0.13.4",
   "virtualenv>=21.14.9",
-  "pillow>=13.0",
 ]
 
 [tool.uv.sources]

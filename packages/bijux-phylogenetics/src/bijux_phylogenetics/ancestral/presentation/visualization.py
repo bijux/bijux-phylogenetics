@@ -16,9 +16,9 @@ from bijux_phylogenetics.ancestral.discrete import DiscreteAncestralReport
 from bijux_phylogenetics.render.tree_svg import TreeRenderResult, render_tree_svg
 
 try:
-    import cairosvg  # type: ignore[import-untyped]
-except Exception:  # pragma: no cover - optional renderer may miss native Cairo.
-    cairosvg = None
+    import resvg_py
+except (ImportError, OSError):  # pragma: no cover - system fallbacks remain.
+    resvg_py = None
 
 _CATEGORICAL_PALETTE = (
     "#0f766e",
@@ -362,11 +362,14 @@ def _build_discrete_render_data(
 def _convert_svg_to_png(svg_path: Path, png_path: Path) -> None:
     png_path.parent.mkdir(parents=True, exist_ok=True)
     failures: list[str] = []
-    if cairosvg is not None:
+    if resvg_py is not None:
         try:
-            cairosvg.svg2png(url=str(svg_path), write_to=str(png_path))
+            png_data = resvg_py.svg_to_bytes(svg_path=str(svg_path))
+            if not png_data.startswith(b"\x89PNG\r\n\x1a\n"):
+                raise ValueError("renderer did not produce a PNG image")
+            png_path.write_bytes(png_data)
         except Exception as exc:  # pragma: no cover - defensive error capture
-            failures.append(f"cairosvg: {exc}")
+            failures.append(f"resvg: {exc}")
         else:
             if png_path.exists():
                 return
