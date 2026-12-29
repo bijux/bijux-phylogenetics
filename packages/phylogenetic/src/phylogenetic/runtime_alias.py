@@ -21,6 +21,7 @@ class _RuntimeAliasLoader(Loader):
 
     def create_module(self, spec: ModuleSpec) -> ModuleType:
         """Import the canonical runtime module and register the alias name."""
+        del spec
         module = import_module(self._runtime_name)
         sys.modules[self._alias_name] = module
         return module
