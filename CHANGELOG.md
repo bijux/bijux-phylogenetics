@@ -1,5 +1,10 @@
 # Changelog
 
+### [#245](https://github.com/bijux/bijux-phylogenetics/pull/245) — UI source documentation publication
+
+- Use the accepted UI v1 renderer and generated GitHub Pages caller for Phylogenetics documentation.
+- Qualify the production artifact from source while retaining product-owned evidence and routes.
+
 ### [#242](https://github.com/bijux/bijux-phylogenetics/pull/242) — qualify phylogenetics dependencies
 
 - Update OpenAPI, documentation, Filelock and Docutils dependencies.
