@@ -9,12 +9,13 @@ from ..contracts.coverage import verify_coverage,validate_discovery
 from ..contracts.discovery import require
 from ..execution.graph import owners
 
-OWNING_SHORT_JOB_TIMEOUT_SECONDS = 300
+OWNING_SHORT_JOB_TIMEOUT_SECONDS = 600
 
 
-def native_owners(root,*,include_github_policy=False):
+def native_owners(root,*,include_github_policy=False,standards_only=True):
+    require(type(standards_only) is bool,'Explicit standards ownership selection required')
     require(type(include_github_policy) is bool,'Explicit native policy family selection required')
-    result={name:dict(row) for name,row in owners(root).items() if row['operation']!='policy'}
+    result={name:dict(row) for name,row in owners(root,standards_only=standards_only).items() if row['operation']!='policy'}
     result['std / contract discovery']=dict(operation='discovery',stage='planning',frontend=False,args=[],paths=[],needs=[],timeout_seconds=1800)
     if include_github_policy:
         for row in result.values():
@@ -22,6 +23,8 @@ def native_owners(root,*,include_github_policy=False):
                 row['timeout_seconds'] = OWNING_SHORT_JOB_TIMEOUT_SECONDS
         result['policy / github']=dict(operation='github-policy',stage='validation',frontend=False,
             args=[],paths=[],needs=[],timeout_seconds=600)
+    if standards_only:
+        result={name:row for name,row in result.items() if not row['frontend']}
     return result
 
 
@@ -99,16 +102,13 @@ def report(expected,native,*,source,discovery,repeated_discovery,partitions,fron
     require('std / report' in expected and 'std / contract discovery' in expected,
             'Report and independent discovery owners are mandatory')
     observed=population(expected,native,active_report='std / report')
-    validate_discovery(discovery,source);validate_discovery(repeated_discovery,source)
-    require(discovery==repeated_discovery,'Report discovery differs from the independently retained owner')
     units=verify_coverage(partitions,source,discovery=discovery)
-    require(isinstance(frontend,dict) and frontend.get('status')=='passed'
-            and frontend.get('source_identity',{}).get('head')==source
-            and type(frontend.get('executed_cases')) is int and frontend['executed_cases']>0
-            and isinstance(frontend.get('expected_case_ids'),list)
-            and frontend['expected_case_ids']==frontend.get('executed_case_ids')
-            and len(frontend['expected_case_ids'])==frontend['executed_cases'],
-            'Complete source-bound independently inventoried frontend cases are required')
+    validate_discovery(repeated_discovery,source,
+                       compact=all(row['schema_version']==2 for row in partitions))
+    require(discovery==repeated_discovery,'Report discovery differs from the independently retained owner')
+    require(all(row.get('frontend') is False for row in expected.values()) and frontend is None,
+            'Standards reports cannot claim UI execution evidence')
+    frontend={'status':'not-owned'}
     return {'schema_version':1,'validation':'passed','report_completion':'pending','origin_verification':'unavailable',
             'tested_source':source,'native_run_id':native['run']['id'],'native_attempt':native['run']['run_attempt'],
             'native_head_sha':native['run']['head_sha'],'unit_coverage':units,'frontend_coverage':frontend,

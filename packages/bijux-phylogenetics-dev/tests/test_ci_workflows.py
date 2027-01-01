@@ -23,6 +23,7 @@ EXPECTED_WORKFLOW_FILES = {
     "bijux-std.yml",
     "ci.yml",
     "deploy-docs.yml",
+    "documentation-qualification.yml",
     "dependency-notice.yml",
     "github-policy.yml",
     "pr-approval-policy.yml",

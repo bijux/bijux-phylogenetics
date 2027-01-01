@@ -2,7 +2,6 @@ version: 1
 manifest: shared/shared-dir-sha256.txt
 directories:
   - shared/bijux-ci
-  - shared/bijux-docs
   - shared/bijux-makes
   - shared/bijux-makes-py
   - shared/bijux-makes-rs
@@ -10,14 +9,13 @@ directories:
   - shared/bijux-checks
   - shared/bijux-gh
   - shared/bijux-gitlab
+  - shared/bijux-readme
 capabilities:
   common:
     - shared/bijux-ci
     - shared/bijux-makes
     - shared/bijux-checks
     - shared/bijux-gh
-  docs:
-    - shared/bijux-docs
   python:
     - shared/bijux-makes-py
   rust:
